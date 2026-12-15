@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Remote Desktop</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0f1218; color: #e8ebf0; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 1.4rem; margin: 0 0 16px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .card { flex: 1 1 380px; background: #181d27; border: 1px solid #2a3140; border-radius: 12px; padding: 16px; }
+    label { display: block; font-size: .85rem; color: #9aa4b5; margin: 10px 0 4px; }
+    input { width: 100%; box-sizing: border-box; padding: 9px; border-radius: 8px; border: 1px solid #2a3140; background: #0f1218; color: inherit; }
+    button { margin-top: 12px; padding: 9px 14px; border: 0; border-radius: 8px; background: #3b82f6; color: white; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #2a3140; }
+    button.danger { background: #dc2626; }
+    #status { margin: 14px 0; padding: 8px 12px; border-radius: 8px; background: #181d27; color: #9aa4b5; font-size: .9rem; }
+    #code { word-break: break-all; font-family: ui-monospace, monospace; font-size: .8rem; background: #0f1218; padding: 8px; border-radius: 8px; }
+    #banner { display: none; background: #dc2626; color: white; padding: 10px 16px; text-align: center; font-weight: 700; }
+    #stage { display: none; margin-top: 16px; }
+    #screen { width: 100%; background: black; border-radius: 8px; outline: none; cursor: crosshair; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="banner">YOUR SCREEN IS BEING CONTROLLED</div>
+  <main>
+    <h1>Daily Remote Desktop</h1>
+    <div id="status">Idle.</div>
+    <div class="row">
+      <section class="card" id="host-card">
+        <strong>Host: share my screen</strong>
+        <label for="api-key">Your Daily API key (kept in memory only)</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="from dashboard.daily.co, Developers" />
+        <button id="host-btn">Create room and share</button>
+        <div id="host-out" class="hidden">
+          <label>Send this code to the controller</label>
+          <div id="code"></div>
+          <button id="copy-btn" class="secondary">Copy code</button>
+          <button id="stop-btn" class="danger">Stop</button>
+        </div>
+      </section>
+      <section class="card" id="ctl-card">
+        <strong>Controller: join with a code</strong>
+        <label for="join-code">Room code</label>
+        <input id="join-code" autocomplete="off" placeholder="paste the code" />
+        <button id="join-btn">Join and request control</button>
+        <button id="leave-btn" class="danger hidden">Leave</button>
+      </section>
+    </div>
+    <div id="stage"><video id="screen" tabindex="0" autoplay playsinline muted></video></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
