@@ -2,7 +2,7 @@
 
 An AnyDesk-style app. The **host** shares their screen. The **controller** joins with a room code, watches live, and controls the host's mouse and keyboard.
 
-> **Status: first basic version.** The web part builds and its coordinate maths is checked (`pnpm build`, `pnpm check`). The Rust (Tauri) side was written but **has not been compiled or run yet**, and nothing has been tested end to end against a real Daily account. Treat it as a starting point.
+> **Status: first basic version.** The web part builds and its coordinate maths is checked (`pnpm build`, `pnpm check`). The Rust (Tauri) side **compiles** (`cargo check`, Rust 1.100.1, Ubuntu 22.04 with webkit2gtk 4.1), but the app has **not been run** (no display on the dev machine) and nothing has been tested end to end against a real Daily account. Treat it as a starting point.
 
 ## How it works
 

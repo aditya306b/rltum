@@ -2,8 +2,8 @@
 
 Written on 16 Dec 2026 after the first basic version. Items are in suggested order. "Why" explains the problem, "How" is the plan, "Done when" is a test you can run.
 
-## 0. Compile and run it once (do this first)
-- **Why:** the Rust side (`src-tauri/src/main.rs`) was written without a Rust toolchain on the machine, so it has never been compiled. Expect small API fixes, most likely in `enigo` 0.2 calls (`Enigo::new`, `move_mouse`, `button`, `key`, `scroll`, `main_display`) and in `Key::*` names.
+## 0. Run it once (do this first)
+- **Status (17 Dec 2026):** `cargo check` passes on the Rust side with no code changes (enigo 0.2 calls are valid). It has not been launched yet: `pnpm tauri dev` needs a display, and `create_room` has not been called against a real Daily account.
 - **How:** install Rust (`rustup`), on Ubuntu `sudo apt install libwebkit2gtk-4.1-dev build-essential libssl-dev libayatana-appindicator3-dev librsvg2-dev`, then `pnpm install && pnpm tauri dev`.
 - **Done when:** the window opens and `create_room` returns a room with a valid Daily API key.
 
