@@ -1,5 +1,8 @@
 # Roadmap: what is left and how to do it
 
+> **Note (Electron port):** the app now runs on Electron (Ubuntu X11 + Windows) instead of Tauri/Rust. Below, `src-tauri/main.rs` is now `electron/*.cjs`, `enigo` is `nut.js`, and `pnpm tauri dev` is `pnpm start`. Item 1 (WebKitGTK has no WebRTC) is what caused the switch.
+
+
 Written on 16 Dec 2026 after the first basic version. Items are in suggested order. "Why" explains the problem, "How" is the plan, "Done when" is a test you can run.
 
 ## 0. Run it once (do this first)
