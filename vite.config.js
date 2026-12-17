@@ -1,3 +1,3 @@
 import { defineConfig } from "vite";
-// Tauri loads the built files from ./dist (see src-tauri/tauri.conf.json).
-export default defineConfig({ clearScreen: false, server: { port: 1420, strictPort: true }, build: { target: "es2021" } });
+// base "./" so the built files load from disk inside Electron (see electron/main.cjs).
+export default defineConfig({ base: "./", clearScreen: false, build: { target: "es2022" } });
